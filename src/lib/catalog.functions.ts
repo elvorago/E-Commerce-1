@@ -28,7 +28,7 @@ export const listCategories = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const listProducts = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => listInput.parse(input))
+  .validator((input: unknown) => listInput.parse(input))
   .handler(async ({ data: input }) => {
     const { createPublicClient } = await import("./supabase-public.server");
     const supabase = createPublicClient();
@@ -129,7 +129,7 @@ export const getStorefront = createServerFn({ method: "GET" }).handler(async () 
 });
 
 export const getProductDetail = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => z.object({ slug: z.string().min(1) }).parse(input))
+  .validator((input: unknown) => z.object({ slug: z.string().min(1) }).parse(input))
   .handler(async ({ data: input }) => {
     const { createPublicClient } = await import("./supabase-public.server");
     const supabase = createPublicClient();
@@ -168,7 +168,7 @@ export const getProductDetail = createServerFn({ method: "GET" })
   });
 
 export const subscribeNewsletter = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ email: z.string().trim().email().max(255) }).parse(input))
+  .validator((input: unknown) => z.object({ email: z.string().trim().email().max(255) }).parse(input))
   .handler(async ({ data: input }) => {
     const { createPublicClient } = await import("./supabase-public.server");
     const supabase = createPublicClient();
